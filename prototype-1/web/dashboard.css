@@ -1,0 +1,35 @@
+/* Real owner workflows retain the original Spectra components and tokens. */
+.view-frame{min-width:0;container:frames/inline-size;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin:var(--gap) 0}
+.action,.plain-button{display:inline-flex;gap:7px;align-items:center;justify-content:center;color:var(--panel);background:var(--ink);font-size:13px;min-height:37px;padding:8px 15px;border:0;border-radius:40px;cursor:pointer}
+.action svg{width:16px;height:16px}.action-row .action:not(:first-child){background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.action:hover{box-shadow:0 0 0 1px var(--muted)}.plain-button{background:none;padding:6px 0;color:var(--muted);text-decoration:underline}
+button:disabled{opacity:.55;cursor:not-allowed}
+.record-fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;font-size:13px;padding-block:14px;border-block:1px solid var(--line)}
+.record-fields dd{text-align:right;overflow-wrap:anywhere;margin:0}.record-fields dt{color:var(--muted)}
+#panel{overflow-wrap:anywhere}#panel .lead-editor{display:grid;gap:10px}.lead-editor label{display:grid;gap:5px}.lead-editor select{font:inherit;color:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--well)}
+.dl-metric,.dl-lane{--dl-tone:var(--accent);--dl-i:0}.dl-metric:nth-child(2),.dl-lane:nth-child(2){--dl-tone:var(--color-2);--dl-i:1}.dl-metric:nth-child(3),.dl-lane:nth-child(3){--dl-tone:var(--color-3);--dl-i:2}.dl-metric:nth-child(4),.dl-lane:nth-child(4){--dl-tone:var(--color-4);--dl-i:3}.dl-lane:nth-child(5){--dl-tone:var(--muted);--dl-i:4}
+.dl-card{--dl-tint:var(--dl-tone);--dl-j:0}.dl-board .dl-card[draggable=false]{cursor:pointer}.dl-board .dl-sources{flex-wrap:wrap}.dl-board .dl-sources button{padding:5px 10px}
+.ov-recent{min-width:0;padding:0}.ov-recent>.record-table{height:100%}.ov-tiles .ov-count,.ov-trend{white-space:normal;overflow-wrap:anywhere}
+.ov .record-table th button{padding-block:8px;text-align:left}.record-table th[aria-sort=ascending] button::after{content:' ↑'}.record-table th[aria-sort=descending] button::after{content:' ↓'}
+.record-table .ov-scroll{max-height:520px}.ov-recent .ov-scroll{max-height:245px}.record-table thead{position:sticky;top:0;z-index:1}.ov td,.ov th{max-width:300px;text-overflow:ellipsis;overflow:hidden}
+.feed-table{grid-column:span 3;min-width:0}.ac-feed button{min-width:0;grid-template-columns:12px 23px minmax(0,1fr) auto}
+.ditr-calendar,.fees-view+.tables{margin-top:var(--gap)}.dc-upcoming{max-height:350px;overflow:auto}.dc-list .dc-entry{display:flex;justify-content:space-between;padding:10px;background:var(--well);text-align:left;font-size:13px}.dc-list{margin-bottom:12px}
+.tables{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+.record-search,.draft-form textarea{font:inherit;color:inherit;width:100%;background:var(--well);border:1px solid var(--line);padding:10px 14px;border-radius:22px;margin-bottom:12px}
+.receipt-line{display:flex;justify-content:space-between;gap:8px;padding-block:8px;border-top:1px solid var(--line)}
+.fee-actions{margin-top:12px}
+.inbox-layout{display:grid;grid-template-columns:minmax(270px,34%) minmax(0,1fr);gap:var(--gap)}
+.inbox-layout .shell-card{min-width:0}.mailbox .record-search{margin:14px 0}.mail-list{display:grid;gap:5px;max-height:410px;overflow:auto}
+.mail-list button{min-width:0;border:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border-radius:14px;background:none;padding:12px;font-size:13px}
+.mail-list button[aria-pressed=true],.mail-list button:hover{background:var(--well)}
+.mail-list small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-top:4px}
+.mail-state,.thread p,.inbox-status{font-size:12px;line-height:1.5;color:var(--muted)}
+.bubble{border-radius:16px 16px 16px 4px;background:var(--well);padding:14px 16px;width:fit-content;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:12px 0}
+.bubble.outgoing{margin-left:auto;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--accent) 11%,var(--well))}
+.bubble small{display:block;margin-top:10px}.draft-form label{display:block;margin:22px 0 8px;font-weight:550}.draft-form textarea{resize:vertical;border-radius:14px;margin:0}.draft-form .action-row{margin:10px 0}
+@container frames (max-width:1020px){.feed-table{grid-column:1/-1}}
+@container frames (max-width:770px){.inbox-layout{grid-template-columns:minmax(0,1fr)}.dl-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dl-metric{padding:12px;min-height:100px}.dl-metric>strong{font-size:20px}.mail-list{max-height:225px}.dl-metric>div{font-size:12px}}
+@media(max-width:1190px){.primary a{padding-inline:9px}.top{grid-template-columns:auto 1fr auto}.primary{justify-self:center}.account strong,.account small{display:none}.account{padding:6px}}
+@media(max-width:950px){.workspace{width:calc(100% - 16px);padding-inline:12px}.top{grid-template-columns:1fr auto}.primary{grid-row:2;grid-column:1/-1;justify-self:stretch;overflow:auto;scrollbar-width:none}.primary a{flex:1;text-align:center;padding:11px 10px}}
+@media(max-width:550px){.action,.mail-list button{min-height:42px}.draft-form textarea,.record-search{font-size:16px}.dl-metric>strong{font-size:18px}.primary{max-width:100%}.dl-rail{display:flex;flex-wrap:wrap}.dl-board .dl-sources{border-radius:14px}.dl-board .dl-sources button{font-size:11px}.dl-find{flex:1 1 140px}.dl-board .dl-add{min-height:40px}.account .avatar{width:30px;height:30px}}

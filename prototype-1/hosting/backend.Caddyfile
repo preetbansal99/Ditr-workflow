@@ -1,0 +1,12 @@
+# Option B: distinct HTTPS backend behind the private Sites Worker.
+# Do NOT inject or rewrite Authorization or X-DITR-Origin here. DITR_ORIGIN
+# on the Python service is the private Site origin, NOT this backend URL.
+{$DITR_BACKEND} {
+    request_body {
+        max_size 2020000
+    }
+    reverse_proxy 127.0.0.1:8782 {
+        header_up -Oai-*
+        header_down Cache-Control "private, no-store"
+    }
+}

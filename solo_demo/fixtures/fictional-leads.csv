@@ -1,0 +1,4 @@
+source,external_id,name,course,permission,received_on,campaign_id
+meta,fixture-import-01,Learner 31,Course A,allowed,2026-12-12,demo-meta
+meta,fixture-import-02,Learner 32,Course A,unknown,2026-12-12,demo-meta
+meta,fixture-import-03,Learner 33,Course A,opted_out,2026-12-12,demo-meta

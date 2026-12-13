@@ -1,0 +1,20 @@
+# Option A: standalone owner demo behind an approved private access gate.
+# DITR_ORIGIN is the exact HTTPS URL of this origin, no slash or path.
+# Keep the backend bound to loopback. Never enable request/header logging.
+{$DITR_ORIGIN} {
+    request_body {
+        max_size 2020000
+    }
+    @wrongOrigin {
+        method POST
+        not header Origin {$DITR_ORIGIN}
+    }
+    respond @wrongOrigin "Wrong origin." 403
+    reverse_proxy 127.0.0.1:8782 {
+        header_up X-DITR-Origin {env.DITR_ORIGIN}
+        header_up Authorization "Bearer {env.DITR_EDGE_TOKEN}"
+        header_up -Oai-*
+        header_up -X-DITR-MCP-Token
+        header_down Cache-Control "private, no-store"
+    }
+}

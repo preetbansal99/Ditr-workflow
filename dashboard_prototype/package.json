@@ -1,0 +1,1 @@
+{"name":"ditr-dashboard-prototype","private":true,"type":"module","scripts":{"check":"for f in dist/*.js; do node --check \"$f\" || exit 1; done","preview":"python3 -m http.server 8782 --bind 127.0.0.1 -d dist"}}
