@@ -1,0 +1,1 @@
+{"name":"ditr-flow-synthetic-tools","private":true,"type":"module","scripts":{"test":"node --test test-tools.mjs","build":"node build.mjs"}}

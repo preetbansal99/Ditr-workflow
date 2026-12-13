@@ -1,0 +1,10 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+const out=process.argv[2];
+if(!out)throw Error('Usage: node build.mjs /path/to/worker/index.js');
+const [tools,landing,entry]=await Promise.all(['tools.js','landing.js','index.js'].map(p=>readFile(new URL('./worker/'+p,import.meta.url),'utf8')));
+if(/^import\s/m.test(tools)||/^import\s/m.test(landing))throw Error('Worker leaf modules must be dependency-free');
+const wrapper=entry.replace(/^import\s.*\n/gm,'');
+if(/^import\s/m.test(wrapper))throw Error('Unexpected wrapper import');
+await mkdir(dirname(resolve(out)),{recursive:true});
+await writeFile(out,[tools,landing,wrapper].join('\n\n'));

@@ -1,0 +1,4 @@
+id,created_time,campaign_id,form_id,ad_name,full_name,email,phone_number,ditr_whatsapp_consent
+l:00071,2026-12-10T19:15:00+0000,cmp:8001,f:501,Practice enquiry A,Sample A,sample-a@example.invalid,,YES
+l:00072,2026-12-11T10:20:00+0530,cmp:8001,f:501,Practice enquiry A,Sample B,sample-b@example.invalid,,
+l:00073,2026-12-11T11:15:00+0530,cmp:8001,f:501,Practice enquiry A,Sample C,sample-c@example.invalid,,NO
